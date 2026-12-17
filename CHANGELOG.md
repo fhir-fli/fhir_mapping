@@ -1,3 +1,8 @@
+## 0.13.2
+
+- Requires ucum 0.10.0, its port of Ucum-java 1.0.11 and 1.0.12. No
+  behaviour of this package changes; all 74 tests pass.
+
 ## 0.13.1
 
 - **The `///` metadata lines may come before the `map` line** (#2), as the
