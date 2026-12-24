@@ -1,3 +1,10 @@
+## 0.13.3
+
+- Requires fhir_path 0.16.0. `FHIRPathHostServices.conformsToProfile` and
+  `resolveValueSet` take that version's signatures (`Future<bool?>`,
+  `Future<FhirNode?>`); both still throw UnimplementedError as before, so
+  no mapping behaves differently.
+
 ## 0.13.2
 
 - Requires ucum 0.10.0, its port of Ucum-java 1.0.11 and 1.0.12. No
