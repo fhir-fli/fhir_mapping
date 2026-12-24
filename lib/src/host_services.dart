@@ -60,12 +60,12 @@ class FHIRPathHostServices extends IEvaluationContext {
   }
 
   @override
-  bool conformsToProfile(
+  Future<bool?> conformsToProfile(
     FHIRPathEngine engine,
-    Object appContext,
+    Object? appContext,
     FhirNode item,
     String url,
-  ) {
+  ) async {
     throw UnimplementedError();
   }
 
@@ -101,11 +101,11 @@ class FHIRPathHostServices extends IEvaluationContext {
   }
 
   @override
-  FhirNode? resolveValueSet(
+  Future<FhirNode?> resolveValueSet(
     FHIRPathEngine engine,
     Object? appContext,
     String url,
-  ) {
+  ) async {
     throw UnimplementedError();
   }
 }
