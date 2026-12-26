@@ -177,8 +177,12 @@ class StructureMapParser<R extends FhirNode> {
         }
       }
       // Set defaults if not already set
+      // HL7's parser (StructureMapUtilities.parse, org.hl7.fhir.r5 6.0.0
+      // to master, read 2026-12-25): with no id and a name, the id is
+      // Utilities.makeId(name), set only when that is not empty.
       if (result['id'] == null && result['name'] is String) {
-        result['id'] = (result['name'] as String).replaceAll(' ', '');
+        final id = _makeId(result['name'] as String);
+        if (id.isNotEmpty) result['id'] = id;
       }
       result['status'] ??= 'draft';
       if (result['description'] == null && result['title'] != null) {
@@ -1475,4 +1479,22 @@ class StructureMapParser<R extends FhirNode> {
   static bool _isToken(String s) {
     return RegExp(r'^[a-zA-Z_][a-zA-Z0-9_]*$').hasMatch(s);
   }
+}
+
+/// HL7's Utilities.makeId (org.hl7.fhir.utilities, 6.0.0 to master, read
+/// 2026-12-25): [name] keeping only ASCII letters, digits, `-` and `.`,
+/// the characters of the FHIR id rule `[A-Za-z0-9\-\.]{1,64}`. It does not
+/// shorten the result.
+String _makeId(String name) {
+  final b = StringBuffer();
+  for (final c in name.codeUnits) {
+    if ((c >= 0x61 && c <= 0x7a) ||
+        (c >= 0x41 && c <= 0x5a) ||
+        (c >= 0x30 && c <= 0x39) ||
+        c == 0x2d ||
+        c == 0x2e) {
+      b.writeCharCode(c);
+    }
+  }
+  return b.toString();
 }
