@@ -51,8 +51,8 @@ Future<void> main() async {
 /// Published files whose map has no id line and whose id HL7's parser does
 /// not give, with the id it gives (Utilities.makeId(name); see
 /// map_id_from_name_test.dart). The published id keeps an underscore, which
-/// the FHIR id rule `[A-Za-z0-9\-\.]{1,64}` does not allow; what made it is
-/// unknown.
+/// makeId drops; what made it is unknown. (Both ids are longer than the 64
+/// characters the FHIR id rule allows; makeId does not shorten.)
 const _idNotFromJava = <String, String>{
   'AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4.json':
       'R3toR4conversionforCareConnectAllergyIntoleranceencounter-'

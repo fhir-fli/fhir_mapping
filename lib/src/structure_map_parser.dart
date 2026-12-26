@@ -178,7 +178,7 @@ class StructureMapParser<R extends FhirNode> {
       }
       // Set defaults if not already set
       // HL7's parser (StructureMapUtilities.parse, org.hl7.fhir.r5 6.0.0
-      // to master, read 2026-12-26): with no id and a name, the id is
+      // to master, read 2026-12-25): with no id and a name, the id is
       // Utilities.makeId(name), set only when that is not empty.
       if (result['id'] == null && result['name'] is String) {
         final id = _makeId(result['name'] as String);
@@ -1482,7 +1482,7 @@ class StructureMapParser<R extends FhirNode> {
 }
 
 /// HL7's Utilities.makeId (org.hl7.fhir.utilities, 6.0.0 to master, read
-/// 2026-12-26): [name] keeping only ASCII letters, digits, `-` and `.`,
+/// 2026-12-25): [name] keeping only ASCII letters, digits, `-` and `.`,
 /// the characters of the FHIR id rule `[A-Za-z0-9\-\.]{1,64}`. It does not
 /// shorten the result.
 String _makeId(String name) {

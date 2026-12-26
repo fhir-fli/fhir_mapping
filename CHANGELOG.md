@@ -4,8 +4,9 @@
   `Utilities.makeId(name)` (StructureMapUtilities.parse, org.hl7.fhir.r5
   6.0.0 to master), which keeps only ASCII letters, digits, `-` and `.`,
   and sets no id when nothing is left. Before, only spaces were removed,
-  so `my_map (v2)` gave `my_map(v2)`, which breaks the FHIR id rule; it now
-  gives `mymapv2`. Of the 58 published example maps, one changes:
+  so `my_map (v2)` gave `my_map(v2)`; it now gives `mymapv2`. Like Java,
+  it does not shorten, so a name with more than 64 kept characters still
+  gives an id longer than the FHIR id rule allows. Of the 58 published example maps, one changes:
   AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4, whose
   published id keeps an underscore.
 
