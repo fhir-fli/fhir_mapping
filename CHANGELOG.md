@@ -1,3 +1,14 @@
+## 0.13.4
+
+- A map with a name and no id gets the id HL7's parser gives it:
+  `Utilities.makeId(name)` (StructureMapUtilities.parse, org.hl7.fhir.r5
+  6.0.0 to master), which keeps only ASCII letters, digits, `-` and `.`,
+  and sets no id when nothing is left. Before, only spaces were removed,
+  so `my_map (v2)` gave `my_map(v2)`, which breaks the FHIR id rule; it now
+  gives `mymapv2`. Of the 58 published example maps, one changes:
+  AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4, whose
+  published id keeps an underscore.
+
 ## 0.13.3
 
 - Requires fhir_path 0.16.0. `FHIRPathHostServices.conformsToProfile` and

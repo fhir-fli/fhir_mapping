@@ -34,6 +34,11 @@ Future<void> main() async {
           const StubMappingModel().toJson(parsed)
             ..remove('text')
             ..remove('meta');
+      final javaId = _idNotFromJava[file.uri.pathSegments.last];
+      if (javaId != null) {
+        expect(ours['id'], javaId);
+        expected['id'] = javaId;
+      }
       expect(
         const DeepCollectionEquality().equals(expected, ours),
         isTrue,
@@ -42,3 +47,14 @@ Future<void> main() async {
     });
   }
 }
+
+/// Published files whose map has no id line and whose id HL7's parser does
+/// not give, with the id it gives (Utilities.makeId(name); see
+/// map_id_from_name_test.dart). The published id keeps an underscore, which
+/// the FHIR id rule `[A-Za-z0-9\-\.]{1,64}` does not allow; what made it is
+/// unknown.
+const _idNotFromJava = <String, String>{
+  'AllergyIntoleranceEncounter-associatedEncounter-Extension-3to4.json':
+      'R3toR4conversionforCareConnectAllergyIntoleranceencounter-'
+      'associatedEncounterextension',
+};
